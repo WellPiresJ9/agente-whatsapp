@@ -1,4 +1,4 @@
-// agente-whatsapp · whatsapp-setup · v1.0.1
+// agente-whatsapp · whatsapp-setup · v1.0.2
 // AI Makers Club · curso Agentes IA de WhatsApp · https://github.com/WellPiresJ9/agente-whatsapp
 //
 // Monta o banco e liga o agente na Meta por dentro do Supabase, onde as chaves já estão.
@@ -15,7 +15,7 @@
 // POST {"action": "status"}: conta contatos e mensagens e mostra os últimos erros, sem conteúdo de conversa.
 import postgres from "npm:postgres@3";
 
-const VERSION = "1.0.1";
+const VERSION = "1.0.2";
 const GRAPH = "https://graph.facebook.com/v27.0";
 const REQUIRED = ["WHATSAPP_TOKEN", "META_APP_SECRET", "OPENROUTER_API_KEY"];
 const PERMISSIONS = ["whatsapp_business_messaging", "whatsapp_business_management"];
@@ -444,9 +444,19 @@ async function setup(sql: any, input: any) {
   const wa = (check.data?.data ?? []).find((s: any) => s.object === "whatsapp_business_account");
   const subFields = (wa?.fields ?? []).map((f: any) => f.name);
   const apps = await graph("GET", "/" + wabaId + "/subscribed_apps", { access_token: token });
-  const linked = (apps.data?.data ?? []).some((a: any) => String(a?.whatsapp_business_api_data?.id) === appId);
-  report.meta_confirms = { callback_url: wa?.callback_url ?? null, active: wa?.active ?? false, fields: subFields, account_linked: linked };
-  step("confirm", wa?.active === true && wa?.callback_url === callback && subFields.includes("messages") && linked, { hint: "A Meta não confirmou o cadastro. Rode a whatsapp-setup de novo." });
+  const appsData = (apps.data?.data ?? []).map((a: any) => a?.whatsapp_business_api_data ?? {});
+  const linked = appsData.some((d: any) => String(d.id) === appId);
+  // Outro app ligado na mesma conta também recebe cada mensagem: se ele tiver um agente no ar, o cliente recebe duas respostas.
+  const others = appsData
+    .filter((d: any) => d.id && String(d.id) !== appId)
+    .map((d: any) => clean(d.name ? d.name + " (" + d.id + ")" : String(d.id)));
+  report.meta_confirms = { callback_url: wa?.callback_url ?? null, active: wa?.active ?? false, fields: subFields, account_linked: linked, other_apps: others };
+  step("confirm", wa?.active === true && wa?.callback_url === callback && subFields.includes("messages") && linked, {
+    hint: "A Meta não confirmou o cadastro. Rode a whatsapp-setup de novo.",
+    warning: others.length
+      ? "A conta do WhatsApp também está ligada em: " + others.join(", ") + ". Esse app recebe as mesmas mensagens: se ele tiver outro agente no ar, o cliente recebe duas respostas."
+      : undefined,
+  });
 
   // 11. OpenRouter: a chave vale e o modelo existe?
   let model = DEFAULT_MODEL;

@@ -57,6 +57,8 @@ O Claude para e mostra um bloco **AGORA É COM VOCÊ (N)** nestes momentos:
 | 7 | Publicar o app | Clica em "Publicar" na Meta |
 | 8 | Teste | Manda "oi" de outro WhatsApp para o número do agente |
 
+Se o seu número já estiver ativo numa conta do WhatsApp sua (de uma tentativa anterior, por exemplo), o Claude usa essa conta e os momentos 2 e 3 não acontecem.
+
 Também pode aparecer:
 
 - login nas contas;

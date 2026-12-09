@@ -76,6 +76,8 @@ Depois escreva "feito".
 | 7 | Publicar o app | Clica em "Publicar" na Meta |
 | 8 | Teste | Manda "oi" de outro WhatsApp para o número do agente |
 
+Se o número já estiver ativo numa conta do WhatsApp do aluno (veja a Fase 3), os momentos 2 e 3 não acontecem. Avise e mantenha a numeração da tabela.
+
 Pode aparecer (bloco "extra"):
 
 - login no Facebook, no Supabase ou no OpenRouter;
@@ -90,7 +92,7 @@ Pode aparecer (bloco "extra"):
 
 **1. Confira o que já existe.** Se o aluno já rodou esta skill antes, retome de onde parou e não refaça o que está pronto. Confira na ordem abaixo e pule para a primeira fase que faltar:
 
-- se existe um projeto `agente-whatsapp` no Supabase;
+- se existe um projeto com o nome exato `agente-whatsapp` no Supabase. Projeto com outro nome, como `agente-whatsapp-antigo`, não conta. Se o `agente-whatsapp` estiver pausado, pergunte se ele quer reativar esse ou criar outro;
 - se as duas funções existem nele;
 - o relatório da `whatsapp-setup` (veja "Como chamar a whatsapp-setup").
 
@@ -108,7 +110,7 @@ Pode aparecer (bloco "extra"):
 - um projeto no Supabase;
 - um app na Meta;
 - um portfólio empresarial, se ele não tiver;
-- uma conta do WhatsApp Business com o número da Salvy;
+- uma conta do WhatsApp Business com o número da Salvy (se o número já estiver numa conta dele, usa essa);
 - um usuário do sistema;
 - o agente publicado.
 
@@ -155,6 +157,15 @@ Não espere o projeto ficar pronto: siga para a Meta e volte na Fase 4.
 
 ## Fase 3 · Meta: a conta do WhatsApp e o número da Salvy
 
+**Antes de adicionar, procure o número.** Ele pode já estar numa conta do WhatsApp do aluno, de uma tentativa anterior. Abra business.facebook.com/latest/whatsapp_manager/phone_numbers/?business_id=BUSINESS_ID e veja cada conta no seletor do topo. Só olhe: não clique na lixeira nem em "Adicionar telefone".
+
+- **Está numa conta, com status "Conectado":** o número já passou pelo SMS e já está ativo. Use essa conta:
+  - anote o WABA_ID (o `asset_id=` da URL, com essa conta escolhida no seletor);
+  - pule os passos 1 a 5 abaixo e siga para a Fase 4;
+  - avise numa linha: "Seu número já está ativo na conta NOME. Vou usar essa conta, então os momentos 2 e 3 não acontecem."
+- **Está numa conta, com outro status** (por exemplo, pendente de verificação): use essa conta também. Abra o número e siga o pedido de verificação da Meta; o código do SMS é o momento 3.
+- **Não está em nenhuma conta:** siga os passos abaixo.
+
 1. No app, abra "Casos de uso" ("Use cases"), depois o do WhatsApp ("Personalizar" / "Customize"). Procure "Configuração da API" ("API Setup") ou "Configuração de produção". Clique em "Adicionar número de telefone" ("Add phone number").
 2. Na janela que abrir:
    - **Conta do WhatsApp Business:** crie uma nova com o nome da empresa. Não use a "Test WhatsApp Business Account", que a Meta cria sozinha.
@@ -170,10 +181,10 @@ Não espere o projeto ficar pronto: siga para a Meta e volte na Fase 4.
 
 O número ainda não está ativo na API: a `whatsapp-setup` ativa na Fase 6. Não clique em "Adicionar forma de pagamento"; responder clientes não precisa de cartão.
 
-Se a Meta disser que o número **já está em outra conta do WhatsApp**:
+Se mesmo assim a Meta disser que o número **já está em outra conta do WhatsApp** (uma conta que não apareceu na busca acima, de outro portfólio):
 
 - Pare e explique as duas saídas:
-  - (a) usar a conta onde ele já está: pule o passo de adicionar e use o WABA_ID dela;
+  - (a) usar a conta onde ele já está: só dá se ele administrar o portfólio dessa conta, e o app e o usuário do sistema precisam ser desse portfólio;
   - (b) apagar o número da conta antiga e adicionar de novo, com SMS novo.
 - Na (b), quem decide é ele. O caminho é: WhatsApp Manager > Ferramentas da conta > Números de telefone > lixeira.
   - Se o número estiver conectado, a Meta pede o PIN de duas etapas.
@@ -219,7 +230,7 @@ Prepare tudo e só então chame o aluno, uma vez, com os momentos 4, 5 e 6 junto
    - Se não existir, crie: "Adicionar", nome `agente-whatsapp`, função Administrador.
 2. **Atribuir ativos** ("Assign assets"). Dê controle total destes ativos ao usuário do sistema e salve:
    - o app;
-   - a conta do WhatsApp;
+   - a conta do WhatsApp (a nova ou a que já tinha o número);
    - a conta de mensagens, se aparecer separada.
 3. **Gerar token.** Clique em "Gerar token" ("Generate token") e prepare a janela:
    - app: o do aluno;
@@ -255,7 +266,7 @@ Chame a `whatsapp-setup` de novo com `company`, `phone`, `app_id` e `waba_id`. E
 
 - confere o token, a Chave Secreta e as permissões;
 - acha a conta do WhatsApp e o número;
-- ativa o número na Cloud API;
+- ativa o número na Cloud API (se ele já estiver ativo, só confere);
 - cadastra o webhook no app;
 - liga a conta do WhatsApp no app;
 - confere tudo na Meta;
@@ -271,7 +282,8 @@ Leia o relatório:
 - **PIN diferente** (`hint` falando em `reset_pin`): o número já tinha um PIN de duas etapas.
   - Pergunte: "Posso trocar o PIN de duas etapas do número por um novo, gerado automaticamente?"
   - Com o "sim", rode com `"reset_pin": true`.
-- **`register` com `note`**: o PIN de duas etapas foi criado automaticamente. Conte isso ao aluno na entrega.
+- **`register` com `note` falando do PIN**: o PIN de duas etapas foi criado automaticamente. Conte isso ao aluno na entrega. Se a `note` disser que o número já estava ativo, não houve PIN novo.
+- **`confirm` com `warning`**: outro app também está ligado na conta do WhatsApp e recebe as mesmas mensagens. Conte ao aluno. Se esse app tiver um agente no ar (de uma tentativa anterior, por exemplo), o cliente recebe duas respostas: o agente antigo precisa ser desligado, por exemplo pausando o projeto antigo no Supabase. Só com o "sim" dele.
 
 ## Fase 7 · Publicar o app
 
