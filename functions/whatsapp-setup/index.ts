@@ -1,4 +1,4 @@
-// agente-whatsapp · whatsapp-setup · v1.0.0
+// agente-whatsapp · whatsapp-setup · v1.0.1
 // AI Makers Club · curso Agentes IA de WhatsApp · https://github.com/WellPiresJ9/agente-whatsapp
 //
 // Monta o banco e liga o agente na Meta por dentro do Supabase, onde as chaves já estão.
@@ -15,7 +15,7 @@
 // POST {"action": "status"}: conta contatos e mensagens e mostra os últimos erros, sem conteúdo de conversa.
 import postgres from "npm:postgres@3";
 
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 const GRAPH = "https://graph.facebook.com/v27.0";
 const REQUIRED = ["WHATSAPP_TOKEN", "META_APP_SECRET", "OPENROUTER_API_KEY"];
 const PERMISSIONS = ["whatsapp_business_messaging", "whatsapp_business_management"];
@@ -74,6 +74,17 @@ begin
       execute format('create policy %I on public.%I for all to anon using (false) with check (false)', t || '_block_anon', t);
     end if;
   end loop;
+end $$;
+
+-- Projetos novos do Supabase podem vir com public.rls_auto_enable(), o gatilho que liga o RLS sozinho em tabela nova.
+-- Ela é SECURITY DEFINER e vem executável por qualquer um, e o Security Advisor reclama. Só o gatilho precisa dela.
+do $$
+begin
+  if to_regprocedure('public.rls_auto_enable()') is not null then
+    revoke execute on function public.rls_auto_enable() from public, anon, authenticated;
+  end if;
+exception when others then
+  raise notice 'rls_auto_enable: %', sqlerrm;
 end $$;
 `;
 
