@@ -19,12 +19,12 @@ Você só entra nos momentos que são seus: termos, código do SMS, as 3 chaves 
 - **Conta no Facebook.** É por ela que você entra na Meta for Developers e no Meta Business.
 - **Conta no Supabase** (plano grátis): [supabase.com](https://supabase.com).
 - **Conta no OpenRouter** com crédito ([openrouter.ai](https://openrouter.ai)). US$ 5 bastam para milhares de respostas.
-- **Um número da Salvy** que nunca foi usado no WhatsApp, com o app da Salvy no celular para ler o SMS.
+- **Um número da Salvy** que não esteja em nenhum WhatsApp. O código da Meta chega no app ou no painel da Salvy.
 - **Outro WhatsApp** (o seu pessoal) para o teste.
 
 ## Instalar
 
-No Claude Code, cole:
+No app do Claude para computador, aba **Code**, cole:
 
 ```
 Instale a skill https://github.com/WellPiresJ9/agente-whatsapp na minha pasta de skills (~/.claude/skills/agente-whatsapp).
