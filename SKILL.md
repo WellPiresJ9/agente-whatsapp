@@ -1,6 +1,6 @@
 ---
 name: agente-whatsapp
-description: Monta o agente de IA de WhatsApp do AI Makers Club, pela API oficial da Meta, em cima das contas que o aluno abriu na aula 1 (Supabase, OpenRouter, Meta for Developers, portfólio, conta de mensagens e número da Salvy já verificado). Cria o projeto no Supabase e o app na Meta, publica o agente, liga o webhook e testa com uma mensagem real. O aluno só entra para o que é dele: criar o app, as 3 chaves, publicar e o "oi" de teste. Use SEMPRE que o aluno digitar /agente-whatsapp ou pedir "construa o meu agente", "monta o meu agente de WhatsApp", "instala o agente", "liga o meu agente na Meta", "meu agente não responde", ou disser que está no curso Agentes IA de WhatsApp, mesmo sem citar a skill.
+description: Monta o agente de IA de WhatsApp do AI Makers Club, pela API oficial da Meta, em cima das contas que o aluno abriu na aula 1 (Supabase, OpenRouter, Meta for Developers, portfólio, conta de mensagens e número da Salvy já verificado). Cria o projeto no Supabase e o app na Meta, publica o agente, liga o webhook e testa com uma mensagem real. O aluno só entra para o que é dele: criar o app, as 3 chaves, publicar, escolher o modelo da IA e o "oi" de teste. Use SEMPRE que o aluno digitar /agente-whatsapp ou pedir "construa o meu agente", "monta o meu agente de WhatsApp", "instala o agente", "liga o meu agente na Meta", "meu agente não responde", ou disser que está no curso Agentes IA de WhatsApp, mesmo sem citar a skill.
 ---
 
 # Agente de IA no WhatsApp · AI Makers Club
@@ -27,7 +27,7 @@ Confira cada item na Fase 0 e na Fase 3. Se faltar algum, guie o aluno até comp
   - `whatsapp-agent`: o webhook. Recebe a mensagem, guarda a conversa, pergunta para a IA e responde.
   - `whatsapp-setup`: monta as tabelas e liga tudo na Meta por dentro do Supabase, onde as chaves ficam.
 - **Meta**: app com o caso de uso do WhatsApp, ligado na conta de mensagens do aluno, um usuário do sistema com token permanente, o número ativo na Cloud API e o app publicado.
-- **OpenRouter**: a chave que paga a IA. O modelo padrão é `anthropic/claude-haiku-5.5`.
+- **OpenRouter**: a chave que paga a IA. O modelo padrão é `anthropic/claude-haiku-5.5`; o aluno escolhe o dele no momento 6.
 
 O aluno cola só 3 chaves e ninguém digita senha de webhook: as funções geram essa senha sozinhas, a partir da Chave Secreta do app.
 
@@ -86,7 +86,8 @@ Depois escreva "feito".
 | 3 | Chave Secreta do app | Clica em "Mostrar", digita a senha do Facebook, copia e cola no Supabase |
 | 4 | Chave do OpenRouter | Cola a chave que criou na aula 1 (ou cria outra) no Supabase, depois salva os 3 segredos |
 | 5 | Publicar o app | Clica em "Publicar" na Meta |
-| 6 | Teste | Manda "oi" de outro WhatsApp para o número do agente |
+| 6 | Modelo da IA | Escolhe o modelo do OpenRouter que o agente vai usar (ou fica com o padrão) |
+| 7 | Teste | Manda "oi" de outro WhatsApp para o número do agente |
 
 Pode aparecer (bloco "extra"):
 
@@ -295,23 +296,36 @@ Mensagem de cliente de verdade só chega com o app publicado ("Live").
 
 Se a Meta só liberar depois de algo que leva dias, anote, siga para o teste e avise que o teste pode só funcionar depois da publicação. Verificação da empresa não é exigida para publicar.
 
-## Fase 8 · Teste real
+## Fase 8 · Modelo e teste real
 
-1. **AGORA É COM VOCÊ (6)** · Teste: ele manda "oi" de outro WhatsApp (não o da Salvy) para o número do agente e espera a resposta. A primeira pode levar até 1 minuto.
-2. Chame a `whatsapp-setup` com `{"action":"status"}`. O certo é `received` e `replied` maiores que zero.
+**Modelo da IA.** O agente fala com a IA pelo OpenRouter, pago pela `OPENROUTER_API_KEY` do aluno; a Fase 6 já conferiu a chave e o saldo (passos `openrouter` e `model`).
+
+1. Busque a lista atual em `GET https://openrouter.ai/api/v1/models` (pública, sem chave). O catálogo muda toda semana: não sugira modelo de memória. Escolha 3 opções que existam na lista, com o preço por milhão de tokens de entrada e de saída (`pricing.prompt` e `pricing.completion` vezes 1.000.000):
+   - o padrão `anthropic/claude-haiku-5.5` (ou o mais barato e rápido da Anthropic, se ele sair da lista);
+   - um intermediário, de outra empresa;
+   - um mais forte e mais caro.
+2. **AGORA É COM VOCÊ (6)** · Modelo da IA. Mostre as 3 opções com o preço e diga, em uma frase, que modelo mais caro gasta o crédito mais rápido e que para atendimento o barato costuma bastar. Ele responde no chat com a letra da opção ou com o ID de qualquer modelo de openrouter.ai/models (o texto no formato `empresa/modelo` embaixo do nome). O ID não é segredo.
+3. Chame a `whatsapp-setup` com `{"action":"model","model":"<ID>"}`. Ela confere no OpenRouter que o modelo existe e grava na tabela `agent_settings`; vale na próxima mensagem, sem publicar de novo.
+   - `ok: true`: diga o modelo que ficou e o preço (`usd_per_million_input` e `usd_per_million_output`).
+   - `problem`: o ID está errado. Mostre o `problem` e peça o ID de novo.
+   - Se ele disser "pode deixar" ou "o padrão", não chame nada: o padrão já está gravado.
+
+**Teste.**
+
+4. **AGORA É COM VOCÊ (7)** · Teste: ele manda "oi" de outro WhatsApp (não o da Salvy) para o número do agente e espera a resposta. A primeira pode levar até 1 minuto. Depois manda uma pergunta sobre a empresa, para ver o prompt funcionando.
+5. Chame a `whatsapp-setup` com `{"action":"status"}`. O certo é `received` e `replied` maiores que zero, e `model` igual ao escolhido.
    - **`received` = 0 depois de 2 minutos:** a Meta não entregou.
      - Confira se o app está publicado.
      - Confira se ele mandou para o número certo.
      - Rode a Fase 6 de novo.
    - **`received` > 0 e `replied` = 0:** leia `last_errors` e use a tabela "Erros do agente".
-3. Peça para ele mandar mais uma pergunta sobre a empresa, para ver o prompt funcionando.
 
 ## Entrega
 
 Mande ao aluno, em 3 linhas:
 
 - **O que funciona:** o número que responde e o link do webhook (`https://REF.supabase.co/functions/v1/whatsapp-agent`).
-- **Como testou:** o "oi" dele e o resultado do status.
+- **Como testou:** o "oi" dele, o resultado do status e o modelo em uso.
 - **O que falta:** o que ficou pendente. Pode ser a publicação, o crédito, a confirmação do e-mail ou a verificação da empresa (opcional; aumenta os limites). Termine assim: "O prompt do agente fica na tabela agent_settings do Supabase. A aula 4 ensina a escrever o seu."
 
 Se o PIN de duas etapas foi criado automaticamente, diga também: "Se um dia for levar o número para outro lugar, desative a verificação em duas etapas no WhatsApp Manager."
@@ -357,7 +371,8 @@ Corpo:
 | `phone_number_id` | se aparecer em algum lugar |
 | `prompt` | Fase 4. Ela só grava o prompt enquanto as chaves ainda não estão no cofre; depois, o prompt muda pela tabela `agent_settings`. |
 | `reset_pin: true` | só com o "sim" do aluno (Fase 6) |
-| `action: "status"` | no teste: conta contatos e mensagens e mostra os últimos erros, sem conteúdo de conversa |
+| `action: "model"` + `model` | momento 6: confere o modelo no OpenRouter e grava em `agent_settings`. Responde `ok`, `model`, `previous`, `name` e o preço por milhão de tokens (`usd_per_million_input`, `usd_per_million_output`), ou `problem`. |
+| `action: "status"` | no teste: conta contatos e mensagens, mostra o modelo em uso e os últimos erros, sem conteúdo de conversa |
 
 Resposta:
 
@@ -391,7 +406,7 @@ Quando a IA falha, o cliente recebe uma vez só: "Recebi sua mensagem! Tive um p
 - **Usuário do sistema.** O portfólio aceita um só administrador entre os usuários do sistema. Funcionário com controle total do app e da conta de mensagens gera o token do mesmo jeito.
 - **Mensagem repetida.** `messages.wa_message_id` é único: a Meta reenvia o mesmo aviso e o agente responde uma vez só.
 - **Tabelas.** Todas com RLS ligado e acesso anônimo bloqueado. Só as funções leem e gravam, com a chave secreta do projeto.
-- **Modelo.** Troca na coluna `model` da tabela `agent_settings`, sem publicar de novo.
+- **Modelo.** Troca com `{"action":"model","model":"..."}` na `whatsapp-setup` (momento 6) ou direto na coluna `model` da tabela `agent_settings`, sem publicar de novo.
 - **Atualizar um aluno que já tem o agente.** Rode a Fase 4 de novo, com "Deploy updates", nas duas funções.
 - **Cache do GitHub.** Depois de um push, o raw da `main` pode servir a versão anterior por uns 5 minutos. Para testar na hora, troque `main` pelo SHA do commit na URL.
 - **Alertas do Supabase.** A `whatsapp-setup` também tira o EXECUTE público de `public.rls_auto_enable()`, o gatilho de RLS automático que o Supabase cria em projeto novo, para o Security Advisor ficar sem alerta.

@@ -1,4 +1,4 @@
-// agente-whatsapp · whatsapp-setup · v1.0.3
+// agente-whatsapp · whatsapp-setup · v1.0.4
 // AI Makers Club · curso Agentes IA de WhatsApp · https://github.com/WellPiresJ9/agente-whatsapp
 //
 // Monta o banco e liga o agente na Meta por dentro do Supabase, onde as chaves já estão.
@@ -12,10 +12,12 @@
 //      número se precisar, cadastra o webhook no app, assina a conta no app e confere o OpenRouter.
 //   Opcionais: "waba_id" e "phone_number_id" (estão na Configuração da API do app) e "reset_pin": true, que troca
 //   o PIN de duas etapas do número por um novo antes de ativar (só com o sim do aluno).
+// POST {"action": "model", "model": "empresa/modelo"}: confere no OpenRouter se o modelo existe e troca o modelo
+//   do agente (coluna model da tabela agent_settings). Vale na próxima mensagem, sem publicar de novo.
 // POST {"action": "status"}: conta contatos e mensagens e mostra os últimos erros, sem conteúdo de conversa.
 import postgres from "npm:postgres@3";
 
-const VERSION = "1.0.3";
+const VERSION = "1.0.4";
 const GRAPH = "https://graph.facebook.com/v27.0";
 const REQUIRED = ["WHATSAPP_TOKEN", "META_APP_SECRET", "OPENROUTER_API_KEY"];
 const PERMISSIONS = ["whatsapp_business_messaging", "whatsapp_business_management"];
@@ -159,6 +161,10 @@ Deno.serve(async (req) => {
   const sql = dbUrl ? postgres(dbUrl, { prepare: false, max: 1 }) : null;
   try {
     if (input?.action === "status") return json(await status(sql));
+    if (input?.action === "model") {
+      const r = await setModel(sql, input.model);
+      return json(r, r.ok ? 200 : 400);
+    }
     const report = await setup(sql, input ?? {});
     return json(report, report.ok || report.stage === "waiting_for_keys" ? 200 : 400);
   } catch (e) {
@@ -182,6 +188,40 @@ async function status(sql: any) {
     return { ...base, contacts: c.n, received: m.received, replied: m.replied, last_messages: last, last_errors: errors, model: s?.model ?? null };
   } catch (e) {
     return { ...base, ok: false, error: "As tabelas ainda não existem: rode a whatsapp-setup. (" + clean(e) + ")" };
+  }
+}
+
+// Troca o modelo do agente depois de conferir no OpenRouter que ele existe.
+async function setModel(sql: any, raw: unknown) {
+  const model = String(raw ?? "").trim().replace(/^https?:\/\/openrouter\.ai\//, "").replace(/\/+$/, "");
+  const base = { version: VERSION, model };
+  if (!/^[a-z0-9._-]+\/[a-z0-9._:-]+$/i.test(model)) {
+    return { ...base, ok: false, problem: "Mande o ID do modelo como aparece no OpenRouter, no formato empresa/modelo (ex.: " + DEFAULT_MODEL + ")." };
+  }
+  if (!sql) return { ...base, ok: false, problem: "A função não achou o banco (SUPABASE_DB_URL). Publique de novo a whatsapp-setup." };
+  const m = await fetch("https://openrouter.ai/api/v1/models/" + model + "/endpoints").catch(() => null);
+  const md = m?.ok ? await m.json().catch(() => ({})) : null;
+  if (!m?.ok) {
+    await m?.body?.cancel();
+    return { ...base, ok: false, problem: "O OpenRouter não tem o modelo " + model + ". Copie o ID de novo em openrouter.ai/models (o texto abaixo do nome, no formato empresa/modelo)." };
+  }
+  const ep = md?.data?.endpoints?.[0];
+  const perMillion = (v: unknown) => (typeof v === "string" || typeof v === "number") && !isNaN(Number(v))
+    ? Math.round(Number(v) * 1e6 * 100) / 100 : undefined;
+  try {
+    const [s] = await sql`select model from public.agent_settings where id = 1`;
+    if (!s) return { ...base, ok: false, problem: "As tabelas ainda não existem: rode a whatsapp-setup primeiro." };
+    await sql`update public.agent_settings set model = ${model}, updated_at = now() where id = 1`;
+    return {
+      ...base,
+      ok: true,
+      previous: s.model,
+      name: md?.data?.name,
+      usd_per_million_input: perMillion(ep?.pricing?.prompt),
+      usd_per_million_output: perMillion(ep?.pricing?.completion),
+    };
+  } catch (e) {
+    return { ...base, ok: false, problem: "Não deu para gravar o modelo: " + clean(e) };
   }
 }
 

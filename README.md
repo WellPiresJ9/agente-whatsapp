@@ -10,7 +10,7 @@ Na aula 1 você abre as contas e verifica o seu número. Na aula 2 você instala
 - ativa o número e liga o webhook;
 - testa com uma mensagem real.
 
-Você só entra nos momentos que são seus: criar o app, as 3 chaves, publicar e o "oi" de teste.
+Você só entra nos momentos que são seus: criar o app, as 3 chaves, publicar, escolher o modelo da IA e o "oi" de teste.
 
 ## O que você precisa antes (aula 1)
 
@@ -48,7 +48,8 @@ O Claude para e mostra um bloco **AGORA É COM VOCÊ (N)** nestes momentos:
 | 3 | Chave Secreta do app | Clica em "Mostrar", digita a senha do Facebook, copia e cola no Supabase |
 | 4 | Chave do OpenRouter | Cola a chave da aula 1 no Supabase e salva |
 | 5 | Publicar o app | Clica em "Publicar" na Meta |
-| 6 | Teste | Manda "oi" de outro WhatsApp para o número do agente |
+| 6 | Modelo da IA | Escolhe o modelo do OpenRouter (ou fica com o padrão) |
+| 7 | Teste | Manda "oi" de outro WhatsApp para o número do agente |
 
 Se algo da aula 1 ficou faltando, o Claude percebe e te guia antes de seguir.
 
@@ -65,7 +66,7 @@ Também pode aparecer:
   - as tabelas `contacts`, `messages`, `agent_settings` (o prompt e o modelo do agente) e `agent_errors`;
   - as funções `whatsapp-agent` (o webhook) e `whatsapp-setup` (monta e confere tudo).
 - **Meta**: app publicado, conta do WhatsApp Business com o seu número ativo e um usuário do sistema com token permanente.
-- **IA**: `anthropic/claude-haiku-5.5` pelo OpenRouter. O modelo troca na tabela `agent_settings`, sem mexer em código.
+- **IA**: `anthropic/claude-haiku-5.5` pelo OpenRouter. Você escolhe outro no momento 6, e ele troca na tabela `agent_settings`, sem mexer em código.
 
 ## Segurança
 
