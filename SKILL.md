@@ -1,18 +1,32 @@
 ---
 name: agente-whatsapp
-description: Monta do zero o agente de IA de WhatsApp do AI Makers Club, pela API oficial da Meta. Cria o projeto no Supabase, o app na Meta, a conta do WhatsApp com o número da Salvy, publica o agente, liga o webhook e testa com uma mensagem real. O aluno só entra para o que é dele: termos, código do SMS, as 3 chaves e o "oi" de teste. Use SEMPRE que o aluno digitar /agente-whatsapp ou pedir "construa o meu agente", "monta o meu agente de WhatsApp", "instala o agente", "liga o meu agente na Meta", "meu agente não responde", ou disser que está no curso Agentes IA de WhatsApp, mesmo sem citar a skill.
+description: Monta o agente de IA de WhatsApp do AI Makers Club, pela API oficial da Meta, em cima das contas que o aluno abriu na aula 1 (Supabase, OpenRouter, Meta for Developers, portfólio, conta de mensagens e número da Salvy já verificado). Cria o projeto no Supabase e o app na Meta, publica o agente, liga o webhook e testa com uma mensagem real. O aluno só entra para o que é dele: criar o app, as 3 chaves, publicar e o "oi" de teste. Use SEMPRE que o aluno digitar /agente-whatsapp ou pedir "construa o meu agente", "monta o meu agente de WhatsApp", "instala o agente", "liga o meu agente na Meta", "meu agente não responde", ou disser que está no curso Agentes IA de WhatsApp, mesmo sem citar a skill.
 ---
 
 # Agente de IA no WhatsApp · AI Makers Club
 
 Você monta, no navegador do aluno, um agente de IA que atende no WhatsApp dele. No fim, o aluno manda "oi" de outro celular para o número da Salvy e o agente responde.
 
-O que fica pronto:
+## O que o aluno já fez na aula 1
+
+O aluno chega com:
+
+- a extensão **Claude in Chrome** instalada e logada no Claude;
+- conta no **Supabase**;
+- conta no **OpenRouter**, com crédito e uma **chave de API** criada e guardada;
+- cadastro de desenvolvedor na **Meta for Developers**;
+- um **portfólio empresarial** no Meta Business;
+- uma **conta de mensagens** (conta do WhatsApp Business) nesse portfólio;
+- o **número da Salvy** adicionado nessa conta e **verificado com o código do SMS**.
+
+Confira cada item na Fase 0 e na Fase 3. Se faltar algum, guie o aluno até completar, usando o bloco "AGORA É COM VOCÊ (extra)", e siga.
+
+## O que fica pronto
 
 - **Supabase**: projeto `agente-whatsapp` com 4 tabelas (`contacts`, `messages`, `agent_settings` e `agent_errors`) e 2 funções:
   - `whatsapp-agent`: o webhook. Recebe a mensagem, guarda a conversa, pergunta para a IA e responde.
   - `whatsapp-setup`: monta as tabelas e liga tudo na Meta por dentro do Supabase, onde as chaves ficam.
-- **Meta**: app com o caso de uso do WhatsApp, a conta do WhatsApp Business com o número da Salvy ativo, um usuário do sistema com token permanente e o app publicado.
+- **Meta**: app com o caso de uso do WhatsApp, ligado na conta de mensagens do aluno, um usuário do sistema com token permanente, o número ativo na Cloud API e o app publicado.
 - **OpenRouter**: a chave que paga a IA. O modelo padrão é `anthropic/claude-haiku-5.5`.
 
 O aluno cola só 3 chaves e ninguém digita senha de webhook: as funções geram essa senha sozinhas, a partir da Chave Secreta do app.
@@ -34,9 +48,9 @@ O aluno cola só 3 chaves e ninguém digita senha de webhook: as funções geram
    Nesses pontos, pare e use o bloco "AGORA É COM VOCÊ" abaixo. Não pague nada e não apague nada sem um "sim" explícito do aluno, dado na hora.
 3. **Ninguém recebe mensagem**, só o próprio aluno no teste.
 4. **Navegador.**
-   - Use o navegador conectado. De preferência é o Chrome do aluno pela extensão Claude in Chrome, porque é lá que ele já está logado.
+   - Use o Chrome do aluno pela extensão Claude in Chrome: é lá que ele está logado nas contas da aula 1.
    - Abra abas novas e não feche as abas que eram dele.
-   - Se nenhuma ferramenta de navegador estiver disponível, pare e peça para ele conectar o Claude in Chrome (claude.ai/chrome) e abrir uma conversa nova.
+   - Se as ferramentas do Claude in Chrome não estiverem disponíveis, pare e peça para ele conectar a extensão (claude.ai/chrome, aula 1) e abrir uma conversa nova.
 5. **A Meta e o Supabase mudam nomes e lugares de botão.**
    - Procure pelo sentido. Os nomes aqui aparecem em português e, entre parênteses, em inglês.
    - Se travar duas vezes na mesma tela, pare e conte ao aluno o que está vendo.
@@ -48,7 +62,7 @@ O aluno cola só 3 chaves e ninguém digita senha de webhook: as funções geram
    - APP_ID;
    - BUSINESS_ID;
    - WABA_ID;
-   - PHONE_NUMBER_ID;
+   - PHONE_NUMBER_ID, se aparecer;
    - número;
    - nome da empresa.
 
@@ -63,26 +77,22 @@ O que fazer: o clique ou o que digitar, em 1 a 3 frases.
 Depois escreva "feito".
 ```
 
-`N` segue a tabela abaixo, que é a mesma da aula. Para o que pode aparecer fora da tabela, use `AGORA É COM VOCÊ (extra)`.
+`N` segue a tabela abaixo, que é a mesma da aula 2. Para o que pode aparecer fora da tabela, use `AGORA É COM VOCÊ (extra)`.
 
 | N | Momento | O que o aluno faz |
 |---|---------|-------------------|
 | 1 | Criar o app | Clica em "Criar aplicativo" na Meta (é o aceite dos termos da plataforma) |
-| 2 | Termos do WhatsApp | Na janela do número, clica nos botões "Avançar" ou "Continuar" que vêm com aviso de termos (1 ou 2 telas) |
-| 3 | Código do SMS | Abre a Salvy, copia o código e digita na Meta |
-| 4 | Token permanente | Clica em "Gerar token", copia e cola no Supabase |
-| 5 | Chave Secreta do app | Clica em "Mostrar", digita a senha do Facebook, copia e cola no Supabase |
-| 6 | Chave do OpenRouter | Clica em "Create", copia e cola no Supabase, depois salva os 3 segredos |
-| 7 | Publicar o app | Clica em "Publicar" na Meta |
-| 8 | Teste | Manda "oi" de outro WhatsApp para o número do agente |
-
-Se o número já estiver ativo numa conta do WhatsApp do aluno (veja a Fase 3), os momentos 2 e 3 não acontecem. Avise e mantenha a numeração da tabela.
+| 2 | Token permanente | Clica em "Gerar token", copia e cola no Supabase |
+| 3 | Chave Secreta do app | Clica em "Mostrar", digita a senha do Facebook, copia e cola no Supabase |
+| 4 | Chave do OpenRouter | Cola a chave que criou na aula 1 (ou cria outra) no Supabase, depois salva os 3 segredos |
+| 5 | Publicar o app | Clica em "Publicar" na Meta |
+| 6 | Teste | Manda "oi" de outro WhatsApp para o número do agente |
 
 Pode aparecer (bloco "extra"):
 
 - login no Facebook, no Supabase ou no OpenRouter;
 - a senha do Facebook de novo;
-- o cadastro de desenvolvedor na Meta (termos e SMS do celular dele);
+- algo da aula 1 que ficou faltando: cadastro de desenvolvedor, portfólio, conta de mensagens, termos do WhatsApp ou o código do SMS do número;
 - o e-mail de confirmação do portfólio empresarial ou do Supabase;
 - o aviso "Verificar conta" da Meta;
 - crédito no OpenRouter;
@@ -99,33 +109,30 @@ Pode aparecer (bloco "extra"):
 **2. Pergunte numa mensagem só:**
 
 1. Nome da empresa.
-2. Número comprado na Salvy, com DDD.
+2. O número da Salvy que ele verificou na aula 1, com DDD.
 3. O que a empresa faz ou vende, em 1 a 3 frases. Inclua preço, horário e endereço, se ele quiser que o agente saiba.
 4. O objetivo do agente. Padrão: tirar dúvidas e passar para a equipe quando precisar.
-5. O nome que aparece no WhatsApp. Padrão: o nome da empresa.
-6. O e-mail de contato do app.
+5. O e-mail de contato do app.
+6. Se ele ainda tem a chave do OpenRouter que criou na aula 1. Se não tiver, tudo bem: ele cria outra no momento 4.
 
 **3. Diga o que você vai criar no nome dele e peça um "sim":**
 
 - um projeto no Supabase;
-- um app na Meta;
-- um portfólio empresarial, se ele não tiver;
-- uma conta do WhatsApp Business com o número da Salvy (se o número já estiver numa conta dele, usa essa);
-- um usuário do sistema;
-- o agente publicado.
+- um app na Meta, ligado na conta de mensagens dele;
+- um usuário do sistema no portfólio dele;
+- o agente publicado, respondendo no número da Salvy.
 
 Avise também que ele vai precisar de:
 
-- o celular por perto (a Salvy, para o SMS, e outro WhatsApp para o teste);
-- uns 30 minutos;
-- crédito no OpenRouter (US$ 5 bastam para milhares de respostas).
+- uns 20 minutos;
+- outro WhatsApp (o pessoal dele) para o teste.
 
 Só siga com o "sim".
 
 ## Fase 1 · Supabase: o projeto
 
-1. Abra supabase.com/dashboard. Se pedir login ou cadastro, bloco extra. Pode ser com GitHub ou e-mail; a confirmação do e-mail é dele.
-2. Se ele ainda não tiver organização, crie uma:
+1. Abra supabase.com/dashboard. Se pedir login, bloco extra.
+2. Use a organização que ele já tem. Se não tiver nenhuma, crie uma:
    - nome: a empresa;
    - tipo: Personal;
    - plano: Free.
@@ -139,49 +146,37 @@ Só siga com o "sim".
 
 Não espere o projeto ficar pronto: siga para a Meta e volte na Fase 4.
 
-## Fase 2 · Meta: conta de desenvolvedor, portfólio e app
+## Fase 2 · Meta: o app
 
-1. **Conta de desenvolvedor.** Abra developers.facebook.com/apps. Se pedir para se registrar como desenvolvedor, guie até o fim; os termos e o SMS do celular dele são bloco extra.
-2. **Portfólio empresarial.** Abra business.facebook.com/latest/settings.
-   - Se já existe um portfólio da empresa, use esse.
-   - Se não existe, crie um com o nome da empresa e o e-mail dele. A confirmação do e-mail é bloco extra, e ele pode fazer depois.
-   - Anote o BUSINESS_ID (`business_id=` na URL).
-3. **App.** Em developers.facebook.com/apps, clique em "Criar app" ("Create app"):
+1. **Portfólio.** Abra business.facebook.com/latest/settings/whatsapp_account. Se ele tiver mais de um portfólio, use o que tem a conta de mensagens com o número da Salvy. Anote o BUSINESS_ID (`business_id=` na URL).
+2. **App.** Abra developers.facebook.com/apps. Se pedir o cadastro de desenvolvedor, faltou um passo da aula 1: guie até o fim (os termos e o SMS do celular dele são bloco extra). Depois clique em "Criar app" ("Create app"):
    - Nome: `Atendimento <empresa>`. A Meta recusa nomes com "WhatsApp", "Meta", "Facebook" ou "Insta".
    - E-mail de contato: o dele.
    - Caso de uso: "Conectar-se com clientes pelo WhatsApp" ("Connect with customers through WhatsApp").
-   - Portfólio: o do passo 2.
+   - Portfólio: o do passo 1.
    - Avance até a tela de revisão e pare antes do último botão.
-4. **AGORA É COM VOCÊ (1)** · Criar o app: ele clica em "Criar aplicativo" ("Create app"). Se a Meta pedir a senha do Facebook, ele digita.
-5. Anote o APP_ID (o número depois de `/apps/` na URL).
+3. **AGORA É COM VOCÊ (1)** · Criar o app: ele clica em "Criar aplicativo" ("Create app"). Se a Meta pedir a senha do Facebook, ele digita.
+4. Anote o APP_ID (o número depois de `/apps/` na URL).
 
-## Fase 3 · Meta: a conta do WhatsApp e o número da Salvy
+A Meta cria sozinha uma "Test WhatsApp Business Account" junto com o app. Ignore: o agente usa a conta de mensagens que o aluno criou na aula 1.
 
-**Antes de adicionar, procure o número.** Ele pode já estar numa conta do WhatsApp do aluno, de uma tentativa anterior. Abra business.facebook.com/latest/whatsapp_manager/phone_numbers/?business_id=BUSINESS_ID e veja cada conta no seletor do topo. Só olhe: não clique na lixeira nem em "Adicionar telefone".
+## Fase 3 · Meta: a conta de mensagens e o número
 
-- **Está numa conta, com status "Conectado":** o número já passou pelo SMS e já está ativo. Use essa conta:
-  - anote o WABA_ID (o `asset_id=` da URL, com essa conta escolhida no seletor);
-  - pule os passos 1 a 5 abaixo e siga para a Fase 4;
-  - avise numa linha: "Seu número já está ativo na conta NOME. Vou usar essa conta, então os momentos 2 e 3 não acontecem."
-- **Está numa conta, com outro status** (por exemplo, pendente de verificação): use essa conta também. Abra o número e siga o pedido de verificação da Meta; o código do SMS é o momento 3.
-- **Não está em nenhuma conta:** siga os passos abaixo.
+Só olhe: não clique na lixeira nem em "Adicionar telefone".
 
-1. No app, abra "Casos de uso" ("Use cases"), depois o do WhatsApp ("Personalizar" / "Customize"). Procure "Configuração da API" ("API Setup") ou "Configuração de produção". Clique em "Adicionar número de telefone" ("Add phone number").
-2. Na janela que abrir:
-   - **Conta do WhatsApp Business:** crie uma nova com o nome da empresa. Não use a "Test WhatsApp Business Account", que a Meta cria sozinha.
-   - **Perfil:** nome de exibição, categoria mais próxima, descrição de uma frase e fuso de Brasília.
-   - **Número:** +55 e o número da Salvy. Código por mensagem de texto (SMS).
-3. **AGORA É COM VOCÊ (2)** · Termos do WhatsApp: cada "Avançar" ou "Continuar" que vier com aviso de termos é dele. Pode ser 1 ou 2 telas. Os outros você clica.
-4. **AGORA É COM VOCÊ (3)** · Código do SMS: ele abre a Salvy, copia o código de 6 dígitos, digita na Meta e confirma.
-5. **Anote os IDs.** Volte em "Configuração da API". Escolha o número novo no seletor do remetente ("De" / "From") e anote:
-   - PHONE_NUMBER_ID: "Identificação do número de telefone" ("Phone number ID");
-   - WABA_ID: "Identificação da conta do WhatsApp Business" ("WhatsApp Business Account ID").
+1. Abra business.facebook.com/latest/whatsapp_manager/phone_numbers/?business_id=BUSINESS_ID. No seletor do topo, escolha cada conta (menos a "Test WhatsApp Business Account") até achar o número da Salvy.
+2. Com a conta certa escolhida, anote o WABA_ID: é o `asset_id=` da URL.
+3. Leia o status do número:
+   - **"Conectado", "Pendente" ou "Offline"**, sem aviso de verificação: o SMS já foi feito. Siga para a Fase 4. A `whatsapp-setup` ativa o número na Cloud API na Fase 6.
+   - **Pede verificação** ("Verificar", "Não verificado", "Unverified"): faltou o código do SMS da aula 1. Abra o número e siga o pedido da Meta; o código que chega na Salvy é bloco extra.
+   - **O número não está em nenhuma conta:** faltou a parte final da aula 1. Guie:
+     - em business.facebook.com/latest/settings/whatsapp_account, "Adicionar", crie a conta de mensagens com o nome da empresa e o fuso de Brasília, se ainda não existir uma;
+     - no WhatsApp Manager > Números de telefone, "Adicionar telefone": nome de exibição (o mesmo do site ou do Instagram da empresa), categoria, +55 e o número da Salvy, código por SMS;
+     - os termos e o código do SMS são bloco extra.
 
-   Se não achar, siga mesmo assim: a `whatsapp-setup` descobre.
+Não clique em "Adicionar forma de pagamento": responder clientes não precisa de cartão.
 
-O número ainda não está ativo na API: a `whatsapp-setup` ativa na Fase 6. Não clique em "Adicionar forma de pagamento"; responder clientes não precisa de cartão.
-
-Se mesmo assim a Meta disser que o número **já está em outra conta do WhatsApp** (uma conta que não apareceu na busca acima, de outro portfólio):
+Se a Meta disser que o número **já está em outra conta do WhatsApp** (de outro portfólio ou de outra plataforma):
 
 - Pare e explique as duas saídas:
   - (a) usar a conta onde ele já está: só dá se ele administrar o portfólio dessa conta, e o app e o usuário do sistema precisam ser desse portfólio;
@@ -214,7 +209,7 @@ Se mesmo assim a Meta disser que o número **já está em outra conta do WhatsAp
    - `401`: o JWT ficou ligado.
    - `404`: o nome está errado.
 4. Escreva o prompt do agente com o que o aluno contou na Fase 0, no modelo "Prompt do agente" abaixo.
-5. Chame a `whatsapp-setup` com `company`, `phone`, `app_id`, `waba_id` (se tiver) e `prompt`. O certo é:
+5. Chame a `whatsapp-setup` com `company`, `phone`, `app_id`, `waba_id` e `prompt`. O certo é:
    - `stage: "waiting_for_keys"`;
    - `prompt: "saved"`;
    - passo `database` ok.
@@ -223,15 +218,15 @@ Se mesmo assim a Meta disser que o número **já está em outra conta do WhatsAp
 
 ## Fase 5 · As 3 chaves, na cara do gol
 
-Prepare tudo e só então chame o aluno, uma vez, com os momentos 4, 5 e 6 juntos.
+Prepare tudo e só então chame o aluno, uma vez, com os momentos 2, 3 e 4 juntos.
 
 1. **Usuário do sistema.** Abra business.facebook.com/latest/settings/system_users?business_id=BUSINESS_ID.
-   - Se já existir um usuário do sistema com função de admin, use esse. Portfólio não verificado só pode ter um.
-   - Se não existir, crie: "Adicionar", nome `agente-whatsapp`, função Administrador.
+   - Se já existir um usuário do sistema chamado `agente-whatsapp`, use esse.
+   - Se não, crie: "Adicionar", nome `agente-whatsapp`, função **Administrador**.
+   - Se a Meta recusar dizendo que o portfólio já tem o máximo de administradores (ela aceita um só, e o aluno pode já ter um de outra ferramenta, como o Chatwoot), crie o mesmo usuário com a função **Funcionário** ("Employee"). Funciona igual para o agente. Não mexa no administrador que já existe.
 2. **Atribuir ativos** ("Assign assets"). Dê controle total destes ativos ao usuário do sistema e salve:
    - o app;
-   - a conta do WhatsApp (a nova ou a que já tinha o número);
-   - a conta de mensagens, se aparecer separada.
+   - a conta de mensagens com o número (a do WABA_ID).
 3. **Gerar token.** Clique em "Gerar token" ("Generate token") e prepare a janela:
    - app: o do aluno;
    - validade: "Nunca" ("Never");
@@ -239,21 +234,18 @@ Prepare tudo e só então chame o aluno, uma vez, com os momentos 4, 5 e 6 junto
 
    Pare antes do último "Gerar token" e deixe essa aba aberta. Se a Meta mostrar "Falta pouco" ou "Verificar conta", bloco extra.
 4. **Chave Secreta.** Abra developers.facebook.com/apps/APP_ID/settings/basic/ numa aba nova. Role até "Chave Secreta do Aplicativo" ("App secret"). Não clique em "Mostrar".
-5. **OpenRouter.** Abra openrouter.ai/settings/keys numa aba nova.
-   - Se pedir login, bloco extra.
-   - Clique em "Create API Key" ("Create Key"), escreva o nome `agente-whatsapp` e pare antes do botão final.
-   - Abra também openrouter.ai/settings/credits e veja se tem saldo. Se não tiver, avise. O pagamento é dele.
+5. **OpenRouter.** Abra openrouter.ai/settings/credits numa aba nova e veja se tem saldo. Se não tiver, avise: o pagamento é dele. Se ele disse na Fase 0 que não tem mais a chave da aula 1, abra também openrouter.ai/settings/keys, clique em "Create API Key" ("Create Key"), escreva o nome `agente-whatsapp` e pare antes do botão final.
 6. **Cofre do Supabase.** Abra supabase.com/dashboard/project/REF/functions/secrets numa aba nova.
    - Na área "Add new secret", escreva só os nomes, um por linha (use "Add another"): `WHATSAPP_TOKEN`, `META_APP_SECRET` e `OPENROUTER_API_KEY`.
    - Deixe os valores em branco e deixe esta aba na frente.
-7. Mande uma mensagem só, dizendo qual aba é qual:
+7. Mande uma mensagem só, dizendo qual aba é qual. Ajuste o item (4) ao caso dele:
 
 ```
-AGORA É COM VOCÊ (4, 5 e 6) · As 3 chaves
-Deixei 4 abas abertas. Na do Supabase, os 3 nomes já estão escritos: falta colar o valor de cada um.
-(4) Aba "Usuários do sistema": clique em "Gerar token", copie e cole no valor de WHATSAPP_TOKEN.
-(5) Aba "Configurações do app": em "Chave Secreta do Aplicativo", clique em "Mostrar", digite a senha do Facebook, copie e cole no valor de META_APP_SECRET.
-(6) Aba "OpenRouter": clique em "Create", copie e cole no valor de OPENROUTER_API_KEY.
+AGORA É COM VOCÊ (2, 3 e 4) · As 3 chaves
+Na aba do Supabase, os 3 nomes já estão escritos: falta colar o valor de cada um.
+(2) Aba "Usuários do sistema": clique em "Gerar token", copie e cole no valor de WHATSAPP_TOKEN.
+(3) Aba "Configurações do app": em "Chave Secreta do Aplicativo", clique em "Mostrar", digite a senha do Facebook, copie e cole no valor de META_APP_SECRET.
+(4) Cole a chave do OpenRouter que você criou na aula 1 no valor de OPENROUTER_API_KEY. (Se não tiver mais: aba "OpenRouter", clique em "Create" e copie a chave nova.)
 Por fim, clique em "Save" na aba do Supabase. Não cole nenhuma chave aqui no chat.
 Depois escreva "feito".
 ```
@@ -277,7 +269,7 @@ Leia o relatório:
 - **`ok: true`**: siga para a Fase 7.
 - **`problem`**: é a primeira coisa que falhou, já dizendo o que fazer. Os passos com `ok: false` trazem `hint` e `error`.
   - Resolva o que estiver ao seu alcance.
-  - Se for do aluno (gerar token de novo, crédito, nome de exibição), use o bloco extra.
+  - Se for do aluno (gerar token de novo, crédito, nome de exibição, código do SMS), use o bloco extra.
   - Rode de novo. Depois de 3 voltas sem sair do lugar, pare e mostre ao aluno o `problem`.
 - **PIN diferente** (`hint` falando em `reset_pin`): o número já tinha um PIN de duas etapas.
   - Pergunte: "Posso trocar o PIN de duas etapas do número por um novo, gerado automaticamente?"
@@ -299,13 +291,13 @@ Mensagem de cliente de verdade só chega com o app publicado ("Live").
 
    Clique em "Salvar alterações".
 2. Abra "Publicar" ("Publish") no menu do app. A página lista o que falta. Preencha o que não for aceite de termos. Se perguntar para quem é o app, é para a empresa dele mesmo.
-3. **AGORA É COM VOCÊ (7)** · Publicar: ele confere e clica em "Publicar" ("Go live").
+3. **AGORA É COM VOCÊ (5)** · Publicar: ele confere e clica em "Publicar" ("Go live").
 
 Se a Meta só liberar depois de algo que leva dias, anote, siga para o teste e avise que o teste pode só funcionar depois da publicação. Verificação da empresa não é exigida para publicar.
 
 ## Fase 8 · Teste real
 
-1. **AGORA É COM VOCÊ (8)** · Teste: ele manda "oi" de outro WhatsApp (não o da Salvy) para o número do agente e espera a resposta. A primeira pode levar até 1 minuto.
+1. **AGORA É COM VOCÊ (6)** · Teste: ele manda "oi" de outro WhatsApp (não o da Salvy) para o número do agente e espera a resposta. A primeira pode levar até 1 minuto.
 2. Chame a `whatsapp-setup` com `{"action":"status"}`. O certo é `received` e `replied` maiores que zero.
    - **`received` = 0 depois de 2 minutos:** a Meta não entregou.
      - Confira se o app está publicado.
@@ -361,7 +353,8 @@ Corpo:
 | `company` | sempre |
 | `phone` | sempre (o número da Salvy) |
 | `app_id` | sempre que souber |
-| `waba_id`, `phone_number_id` | se anotou na Fase 3 |
+| `waba_id` | sempre que souber (Fase 3) |
+| `phone_number_id` | se aparecer em algum lugar |
 | `prompt` | Fase 4. Ela só grava o prompt enquanto as chaves ainda não estão no cofre; depois, o prompt muda pela tabela `agent_settings`. |
 | `reset_pin: true` | só com o "sim" do aluno (Fase 6) |
 | `action: "status"` | no teste: conta contatos e mensagens e mostra os últimos erros, sem conteúdo de conversa |
@@ -391,9 +384,11 @@ Quando a IA falha, o cliente recebe uma vez só: "Recebi sua mensagem! Tive um p
 
 ## Notas para quem mexer nesta skill
 
+- **Divisão com o curso.** A aula 1 abre as contas, cria a chave do OpenRouter, a conta de mensagens e verifica o número; a aula 2 instala esta skill e roda. Se mudar o que a aula 1 entrega, mude a seção "O que o aluno já fez na aula 1" e a Fase 3.
 - **Arquivos.** O código das funções está em `functions/whatsapp-agent/index.ts` e `functions/whatsapp-setup/index.ts`. A Fase 4 baixa da branch `main` deste repositório. A primeira linha de cada arquivo diz a versão; a `whatsapp-setup` também devolve `version`.
 - **Senha do webhook.** Nasce de HMAC-SHA256(META_APP_SECRET, "whatsapp-verify-token"), com os primeiros 40 caracteres. O segredo `WHATSAPP_VERIFY_TOKEN`, se existir, vale no lugar.
 - **PIN de duas etapas.** Também nasce da Chave Secreta, com 6 dígitos. Nenhum dos dois aparece em lugar nenhum.
+- **Usuário do sistema.** O portfólio aceita um só administrador entre os usuários do sistema. Funcionário com controle total do app e da conta de mensagens gera o token do mesmo jeito.
 - **Mensagem repetida.** `messages.wa_message_id` é único: a Meta reenvia o mesmo aviso e o agente responde uma vez só.
 - **Tabelas.** Todas com RLS ligado e acesso anônimo bloqueado. Só as funções leem e gravam, com a chave secreta do projeto.
 - **Modelo.** Troca na coluna `model` da tabela `agent_settings`, sem publicar de novo.

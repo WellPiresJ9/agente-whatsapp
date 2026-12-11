@@ -2,24 +2,23 @@
 
 Skill do Claude que monta, do zero, um agente de IA que atende no seu WhatsApp pela API oficial da Meta. Faz parte do curso **Agentes IA de WhatsApp** do AI Makers Club.
 
-Você instala a skill, digita `/agente-whatsapp` e o Claude faz o trabalho no seu navegador:
+Na aula 1 você abre as contas e verifica o seu número. Na aula 2 você instala a skill, digita `/agente-whatsapp` e o Claude faz o resto no seu navegador:
 
 - cria o projeto no Supabase;
-- cria o app na Meta;
-- adiciona o seu número da Salvy;
+- cria o app na Meta e liga na sua conta de mensagens;
 - publica o agente;
-- liga o webhook;
+- ativa o número e liga o webhook;
 - testa com uma mensagem real.
 
-Você só entra nos momentos que são seus: termos, código do SMS, as 3 chaves e o "oi" de teste.
+Você só entra nos momentos que são seus: criar o app, as 3 chaves, publicar e o "oi" de teste.
 
-## O que você precisa antes
+## O que você precisa antes (aula 1)
 
 - **Claude Code** (app desktop) com a extensão **Claude in Chrome** conectada: [claude.ai/chrome](https://claude.ai/chrome).
-- **Conta no Facebook.** É por ela que você entra na Meta for Developers e no Meta Business.
 - **Conta no Supabase** (plano grátis): [supabase.com](https://supabase.com).
-- **Conta no OpenRouter** com crédito ([openrouter.ai](https://openrouter.ai)). US$ 5 bastam para milhares de respostas.
-- **Um número da Salvy** que não esteja em nenhum WhatsApp. O código da Meta chega no app ou no painel da Salvy.
+- **Conta no OpenRouter** com crédito e uma **chave de API** guardada ([openrouter.ai](https://openrouter.ai)). US$ 5 bastam para milhares de respostas.
+- **Cadastro de desenvolvedor** na Meta for Developers e um **portfólio empresarial** no Meta Business.
+- **Uma conta de mensagens** (WhatsApp Business) no portfólio, com o **número da Salvy adicionado e verificado** pelo código do SMS.
 - **Outro WhatsApp** (o seu pessoal) para o teste.
 
 ## Instalar
@@ -27,19 +26,15 @@ Você só entra nos momentos que são seus: termos, código do SMS, as 3 chaves 
 No app do Claude para computador, aba **Code**, cole:
 
 ```
-Instale a skill https://github.com/WellPiresJ9/agente-whatsapp na minha pasta de skills (~/.claude/skills/agente-whatsapp).
+Instale a skill https://github.com/WellPiresJ9/agente-whatsapp e comece a criar o meu agente de WhatsApp.
 ```
 
-Ou, no terminal:
+O Claude instala a skill e já começa a Fase 0. Se a conversa fechar no meio, abra outra e digite `/agente-whatsapp`: ele confere o que já existe e continua de onde parou.
+
+Prefere o terminal?
 
 ```bash
 git clone https://github.com/WellPiresJ9/agente-whatsapp.git ~/.claude/skills/agente-whatsapp
-```
-
-Depois abra uma conversa nova no Claude Code e digite:
-
-```
-/agente-whatsapp
 ```
 
 ## Quando é com você
@@ -49,15 +44,13 @@ O Claude para e mostra um bloco **AGORA É COM VOCÊ (N)** nestes momentos:
 | N | Momento | O que você faz |
 |---|---------|----------------|
 | 1 | Criar o app | Clica em "Criar aplicativo" na Meta |
-| 2 | Termos do WhatsApp | Clica em "Avançar" nas telas de termos do número |
-| 3 | Código do SMS | Abre a Salvy e digita o código na Meta |
-| 4 | Token permanente | Clica em "Gerar token", copia e cola no Supabase |
-| 5 | Chave Secreta do app | Clica em "Mostrar", digita a senha do Facebook, copia e cola no Supabase |
-| 6 | Chave do OpenRouter | Clica em "Create", copia e cola no Supabase, e salva |
-| 7 | Publicar o app | Clica em "Publicar" na Meta |
-| 8 | Teste | Manda "oi" de outro WhatsApp para o número do agente |
+| 2 | Token permanente | Clica em "Gerar token", copia e cola no Supabase |
+| 3 | Chave Secreta do app | Clica em "Mostrar", digita a senha do Facebook, copia e cola no Supabase |
+| 4 | Chave do OpenRouter | Cola a chave da aula 1 no Supabase e salva |
+| 5 | Publicar o app | Clica em "Publicar" na Meta |
+| 6 | Teste | Manda "oi" de outro WhatsApp para o número do agente |
 
-Se o seu número já estiver ativo numa conta do WhatsApp sua (de uma tentativa anterior, por exemplo), o Claude usa essa conta e os momentos 2 e 3 não acontecem.
+Se algo da aula 1 ficou faltando, o Claude percebe e te guia antes de seguir.
 
 Também pode aparecer:
 

@@ -1,4 +1,4 @@
-// agente-whatsapp · whatsapp-setup · v1.0.2
+// agente-whatsapp · whatsapp-setup · v1.0.3
 // AI Makers Club · curso Agentes IA de WhatsApp · https://github.com/WellPiresJ9/agente-whatsapp
 //
 // Monta o banco e liga o agente na Meta por dentro do Supabase, onde as chaves já estão.
@@ -15,7 +15,7 @@
 // POST {"action": "status"}: conta contatos e mensagens e mostra os últimos erros, sem conteúdo de conversa.
 import postgres from "npm:postgres@3";
 
-const VERSION = "1.0.2";
+const VERSION = "1.0.3";
 const GRAPH = "https://graph.facebook.com/v27.0";
 const REQUIRED = ["WHATSAPP_TOKEN", "META_APP_SECRET", "OPENROUTER_API_KEY"];
 const PERMISSIONS = ["whatsapp_business_messaging", "whatsapp_business_management"];
@@ -343,12 +343,12 @@ async function setup(sql: any, input: any) {
       }
     }
     if (!wabaId) {
-      step("waba", false, { accounts: targets, hint: "O token enxerga " + targets.length + " contas do WhatsApp e nenhuma tem o número pedido. Rode de novo com \"phone\" (o número da Salvy) ou \"waba_id\" (está na Configuração da API do app)." });
+      step("waba", false, { accounts: targets, hint: "O token enxerga " + targets.length + " contas do WhatsApp e nenhuma tem o número pedido. Rode de novo com \"phone\" (o número da Salvy) ou \"waba_id\" (o asset_id da URL do WhatsApp Manager)." });
       return report;
     }
   }
   if (!wabaId) {
-    step("waba", false, { hint: "O token não enxerga nenhuma conta do WhatsApp. Rode de novo com \"waba_id\" (está na Configuração da API do app). Se continuar, em Usuários do sistema > Atribuir ativos, dê controle total da conta do WhatsApp (e da conta de mensagens, se aparecer) ao usuário do sistema e gere o token de novo." });
+    step("waba", false, { hint: "O token não enxerga nenhuma conta do WhatsApp. Rode de novo com \"waba_id\" (o asset_id da URL do WhatsApp Manager). Se continuar, em Usuários do sistema > Atribuir ativos, dê controle total da conta do WhatsApp (e da conta de mensagens, se aparecer) ao usuário do sistema e gere o token de novo." });
     return report;
   }
   const waba = await graph("GET", "/" + wabaId, { access_token: token, fields: "id,name" });
@@ -365,7 +365,7 @@ async function setup(sql: any, input: any) {
   if (!phone && !wanted && !input.phone_number_id && list.numbers.length === 1) phone = list.numbers[0];
   if (!phone) {
     const existing = list.numbers.map((n) => n.display_phone_number).join(", ") || "nenhum";
-    step("phone", false, { numbers: existing, hint: list.numbers.length ? "Não achei o número pedido na conta do WhatsApp. Números que existem nela: " + existing + "." : "A conta do WhatsApp ainda não tem número. Termine de adicionar o número da Salvy no app (com o código do SMS)." });
+    step("phone", false, { numbers: existing, hint: list.numbers.length ? "Não achei o número pedido na conta do WhatsApp. Números que existem nela: " + existing + "." : "A conta do WhatsApp ainda não tem número. Adicione o número da Salvy no WhatsApp Manager > Números de telefone e confirme com o código do SMS (aula 1)." });
     return report;
   }
   const describe = (n: any) => ({
@@ -391,7 +391,7 @@ async function setup(sql: any, input: any) {
     return report;
   } else {
     if (phone.code_verification_status && phone.code_verification_status !== "VERIFIED") {
-      step("register", false, { verification: phone.code_verification_status, hint: "O número ainda não foi confirmado com o código do SMS. No app da Meta, termine de adicionar o número (o código chega na Salvy)." });
+      step("register", false, { verification: phone.code_verification_status, hint: "O número ainda não foi confirmado com o código do SMS. No WhatsApp Manager > Números de telefone, abra o número e confirme com o código do SMS (o código chega na Salvy)." });
       return report;
     }
     const pin = await twoStepPin();
