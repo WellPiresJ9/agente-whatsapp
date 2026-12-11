@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-canvas: #eeeced;
+  --color-shell: #f7f7f6;
+  --color-ink: #080807;
+  --color-ink-2: #565750;
+  --color-mute: #8e9088;
+  --color-line: #ebebe8;
+  --color-sage: #b7bbac;
+  --color-lime: #d9e322;
+  --color-lime-soft: #f3f6c4;
+  --color-leaf: #7cbf3f;
+  --color-leaf-2: #599925;
+  --color-forest: #37930d;
+  --color-rose: #ad3641;
+  --color-up: #3c9a1c;
+  --color-up-bg: #e9f6df;
+  --color-down: #c0392b;
+  --color-down-bg: #fbe6e3;
+}
+
+html, body { height: 100%; }
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+.num { font-variant-numeric: tabular-nums; letter-spacing: -0.035em; }
+.card {
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+}
+.scroll-thin { scrollbar-width: thin; scrollbar-color: #d7d7d2 transparent; }
+.perspective { perspective: 1400px; }
+.chat-bg {
+  background-color: #f7f7f6;
+  background-image: radial-gradient(#e7e7e2 1px, transparent 1px);
+  background-size: 18px 18px;
+}

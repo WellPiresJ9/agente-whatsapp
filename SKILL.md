@@ -408,5 +408,6 @@ Quando a IA falha, o cliente recebe uma vez só: "Recebi sua mensagem! Tive um p
 - **Tabelas.** Todas com RLS ligado e acesso anônimo bloqueado. Só as funções leem e gravam, com a chave secreta do projeto.
 - **Modelo.** Troca com `{"action":"model","model":"..."}` na `whatsapp-setup` (momento 6) ou direto na coluna `model` da tabela `agent_settings`, sem publicar de novo.
 - **Atualizar um aluno que já tem o agente.** Rode a Fase 4 de novo, com "Deploy updates", nas duas funções.
+- **Aluno com o CRM (aula "Integrando o CRM").** Se o projeto já tem a tabela `pipeline_stages`, a `whatsapp-agent` publicada é a de `crm/functions/whatsapp-agent/index.ts`. Nunca troque pela de `functions/`: ela não grava mídia nem atualiza o CRM. Ver `crm/README.md`.
 - **Cache do GitHub.** Depois de um push, o raw da `main` pode servir a versão anterior por uns 5 minutos. Para testar na hora, troque `main` pelo SHA do commit na URL.
 - **Alertas do Supabase.** A `whatsapp-setup` também tira o EXECUTE público de `public.rls_auto_enable()`, o gatilho de RLS automático que o Supabase cria em projeto novo, para o Security Advisor ficar sem alerta.
